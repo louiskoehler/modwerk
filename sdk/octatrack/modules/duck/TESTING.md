@@ -166,8 +166,35 @@ Run verify.py with the repository's DSP host, assembler, disassembler and a C co
 
 No physical playback or full-system emulator run. Not tested for listening quality, aliasing, DC, clipping, live changes of Part, external clock or actual USB timing. Measure frame cost and verify the exact package on both cores with stock effects, Analog BD and other inserts. Check locks, scenes, live speed and swing changes, dual inserts, transport, save and reload, replacement, removal and reboot on a disposable project before release.
 
-## USB preflight
+## Initial USB preflight
 
 The local draft package (SHA-256 f96b1daa42e329751bf0ca76753b41a1bf07c2663254062ff2994b678ced8959) uses ABI 9 and declares the programs feature. The site validator read its stream record and calculated a pool extent of 3,744 bytes. Preparing DUCK alone against the published 0.8.13 identity succeeded locally. Against the connected MKII's 0.8.12 identity the same check returned “DUCK needs the latest Modwerk base.” The release base also refused the development state read. No trial, install, reboot or card write. The hardware, listening and restore stages remain open.
 
 The DSP host also checked a live half-to-eighth RATE change during a dip. The next dip waited for the eighth boundary. AMT zero during that dip returned to exact dry.
+
+## MKII RAM loader trial, 2026-12-28
+
+DUCK bc21dd6be, SHA-256 f96b1daa42e329751bf0ca76753b41a1bf07c2663254062ff2994b678ced8959.
+The 0.8.13 development build 9c07f49a84d45532 with the stream channel booted over USB. With the transport stopped, the existing set stayed foreign to this base. The 20-second timed trial showed DUCK (2d2370db) at handle 10. The USB refusal counter rose from 3 to 6 during live inspection. The transfer verdict reported no crash, stall, freeze or skipped track. Rollback returned to the empty development inventory and unchanged foreign-set status.
+
+The working Part differed from its saved copy before and after the trial. No FX pick, Part reload, playback, listening test, CPU pricing or card save was attempted. This verifies loading and rollback only.
+
+Returning to 0.8.12 over USB restored all nine modules with zero refusals. The base, set digest, inventory and boot slots matched their starting values exactly. No flash operation.
+
+## MKII FX slot trial, 2026-12-28
+
+DUCK bc21dd6be, SHA-256 f96b1daa42e329751bf0ca76753b41a1bf07c2663254062ff2994b678ced8959.
+Timed 95-second RAM test on development build 9c07f49a84d45532. Preflight passed. The working and saved copies of Part 1 matched. The test used the Part clipboard for restoration and omitted the automated Part save, soak and qualification.
+
+- A03 at 140 BPM, T2 playing. The DSP map showed DUCK in FX1 alone, FX2 alone and both slots together. The live slot ID was 10. The panel showed AMT 100, ATK 10 and REL 75 on FX1. FX2 reached AMT 0, ATK 50 and REL 90. The two slots simultaneously displayed 1/8 and 1/2. The default RATE displayed 1/4.
+- T5, transport stopped. The other core placed DUCK in both slots. Each core showed 196 program words for the effect when active. No audio capture or listening verification on either core.
+- The loader reported five of five selections, zero rejected packets and zero errors. The separate USB request refusal counter reached 34. No crash, stall, freeze or skipped track was logged. This was a targeted slot test, not a full price or release qualification.
+- Restored Part 1 from its RAM clipboard copy. All four working and saved Part checksums, the current pattern, focused track, mute state and live FX IDs matched their starting values. The trial rolled back to an empty development inventory. On 0.8.12 all nine original modules loaded with zero restore refusals. The set digest and individual inventory records matched irrespective of enumeration order.
+
+## MKII listening trial, 2026-12-29
+
+On the second RAM start of 9c07f49a84d45532, DUCK f96b1daa42e32975 ran on T2 FX2 on A03 at 140 BPM. Inventory, live slot 10 and the DSP map confirmed the assignment. SC Ringmod on FX1 was unavailable on the temporary base. The first RAM start reached the project but did not reconnect over USB. A power cycle restored all eleven modules before the retry.
+
+The developer played the pattern and reported “klingt super fertig”. No audio was captured. The trial ended early at their request after 126 seconds. USB request refusals reached 13. No crash, stall, freeze or skipped track was logged.
+
+The active working Part had 20 bytes of unsaved changes. With the developer's approval it was copied to the Part clipboard and restored from there. Working and saved checksums matched their respective starting values after rollback. The original mute state and FX assignments were restored. Returning to 0.8.12 restored all eleven modules with zero refusals and the original set digest. No installation, card save or flash operation.
